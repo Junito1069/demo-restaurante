@@ -1,6 +1,7 @@
 export type OrderStatus = 'new' | 'accepted' | 'preparing' | 'ready' | 'delivered' | 'rejected'
 export type PaymentMethod = 'cash' | 'transfer' | 'card'
 export type BillStatus = 'requested' | 'pending_verification' | 'approved' | 'rejected' | 'closed'
+export type AreaStatus = 'pending' | 'preparing' | 'ready'
 
 export interface Product {
   id: string
@@ -11,6 +12,7 @@ export interface Product {
   image: string
   available: boolean
   prepMinutes: number
+  area: 'kitchen' | 'bar'
 }
 
 export interface Category {
@@ -39,6 +41,8 @@ export interface Order {
   tableId: string
   items: OrderItem[]
   status: OrderStatus
+  kitchenStatus: AreaStatus
+  barStatus: AreaStatus
   createdAt: string
   estimatedMinutes: number | null
   total: number

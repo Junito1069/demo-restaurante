@@ -45,24 +45,34 @@ export function MenuPage() {
     if (quantity <= 0) { const next = { ...current }; delete next[id]; return next }
     return { ...current, [id]: quantity }
   })
-  const submitOrder = (event: FormEvent<HTMLFormElement>) => {
+  const submitOrder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (selectedProducts.length === 0) return
-    const order = createOrder(tableId, selectedProducts.map(({ product, quantity }) => ({ productId: product.id, name: product.name, price: product.price, quantity })), note.trim())
-    setLastOrder(order)
-    setCart({})
-    setNote('')
-    setCartOpen(false)
-    setNotice(`Pedido ${order.id} enviado a cocina`)
-    window.setTimeout(() => setNotice(''), 3200)
+    try {
+      const order = await createOrder(tableId, selectedProducts.map(({ product, quantity }) => ({ productId: product.id, name: product.name, price: product.price, quantity })), note.trim())
+      setLastOrder(order)
+      setCart({})
+      setNote('')
+      setCartOpen(false)
+      setNotice(`Pedido ${order.id} enviado al restaurante`)
+      window.setTimeout(() => setNotice(''), 3200)
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'No se pudo guardar el pedido.')
+      window.setTimeout(() => setNotice(''), 3600)
+    }
   }
-  const submitBill = () => {
+  const submitBill = async () => {
     if (tableOrders.length === 0) { setNotice('Aún no tienes consumos en esta mesa.'); window.setTimeout(() => setNotice(''), 2600); return }
     if (activeBill) { setNotice('Ya hay una solicitud de cuenta pendiente para esta mesa.'); window.setTimeout(() => setNotice(''), 2600); return }
-    createBill(tableId, method, receipt)
-    setAccountOpen(false)
-    setNotice(method === 'cash' ? 'El personal recibió tu solicitud de pago en efectivo.' : method === 'card' ? 'Solicita el terminal al personal para completar tu pago.' : 'Comprobante enviado. Pendiente de verificación.')
-    window.setTimeout(() => setNotice(''), 3600)
+    try {
+      await createBill(tableId, method, receipt)
+      setAccountOpen(false)
+      setNotice(method === 'cash' ? 'El personal recibió tu solicitud de pago en efectivo.' : method === 'card' ? 'Solicita el terminal al personal para completar tu pago.' : 'Comprobante enviado. Pendiente de verificación.')
+      window.setTimeout(() => setNotice(''), 3600)
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'No se pudo solicitar la cuenta.')
+      window.setTimeout(() => setNotice(''), 3600)
+    }
   }
   return <div className="menu-page">
     <header className="menu-header"><Link to="/" className="menu-brand">{data.restaurant.logo ? <img className="restaurant-logo" src={data.restaurant.logo} alt="" /> : <span className="brand-mark">jw</span>}<span><b>{data.restaurant.name}</b><small>COCINA DE AUTOR · SANTO DOMINGO</small></span></Link><button className="menu-account-button" onClick={() => { setAccountTab('account'); setAccountOpen(true) }}><span className="account-avatar"><ReceiptText size={16} /></span><span>Mi cuenta</span><ChevronRight size={15} /></button></header>

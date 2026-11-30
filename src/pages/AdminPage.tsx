@@ -107,7 +107,7 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
     const form = new FormData(event.currentTarget)
     const categoryId = String(form.get('categoryId') ?? '')
     if (!categoryId) return
-    updateProduct({ id: product?.id ?? `product-${Date.now()}`, name: String(form.get('name')), description: String(form.get('description')), price: Number(form.get('price')), categoryId, image: image || '/images/seasonal-salad.jpg', available: form.get('available') === 'on', prepMinutes: Number(form.get('prepMinutes')) })
+    updateProduct({ id: product?.id ?? `product-${Date.now()}`, name: String(form.get('name')), description: String(form.get('description')), price: Number(form.get('price')), categoryId, image: image || '/images/seasonal-salad.jpg', available: form.get('available') === 'on', prepMinutes: Number(form.get('prepMinutes')), area: form.get('area') === 'bar' ? 'bar' : 'kitchen' })
     onClose()
   }
   return <Modal title={product ? 'Editar producto' : 'Añadir producto'} onClose={onClose}><form className="form-stack" onSubmit={onSubmit}>
@@ -116,6 +116,7 @@ function ProductModal({ product, onClose }: { product: Product | null; onClose: 
     <label>Descripción<textarea name="description" rows={2} defaultValue={product?.description} placeholder="Cuéntales qué lo hace especial" /></label>
     <div className="form-row"><label>Precio (RD$)<input name="price" type="number" min="0" required defaultValue={product?.price} /></label><label>Tiempo (min)<input name="prepMinutes" type="number" min="1" required defaultValue={product?.prepMinutes ?? 15} /></label></div>
     <label>Categoría<select name="categoryId" defaultValue={product?.categoryId ?? data.categories[0]?.id} required>{data.categories.map((category) => <option value={category.id} key={category.id}>{category.name}</option>)}</select></label>
+    <label>Área de preparación<select name="area" defaultValue={product?.area ?? 'kitchen'}><option value="kitchen">Cocina</option><option value="bar">Bar</option></select></label>
     <label className="checkbox-row"><input type="checkbox" name="available" defaultChecked={product?.available ?? true} /> Disponible en el menú</label>
     <div className="form-actions"><Button type="button" variant="secondary" onClick={onClose}>Cancelar</Button><Button type="submit">{product ? 'Guardar cambios' : 'Crear producto'}</Button></div>
   </form></Modal>

@@ -1,6 +1,6 @@
 # Casa Verde · Restaurant OS
 
-Demo interactiva de operación para restaurantes, construida con React, TypeScript, Vite, Tailwind CSS y React Router.
+Demo interactiva de operación para restaurantes, construida con React, TypeScript, Vite, Tailwind CSS, React Router y una API local persistente con SQLite.
 
 ## Ejecutar localmente
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-La aplicación guarda los cambios en `localStorage` y sincroniza pestañas mediante `BroadcastChannel` (con eventos `storage` como alternativa). Usa datos ficticios; no procesa pagos ni se conecta a servicios externos.
+`npm run dev` inicia la API en `http://localhost:3001` y Vite en `http://localhost:5173`. Los datos se guardan en `restaurant.sqlite` y las pestañas reciben cambios en tiempo real mediante Server-Sent Events. Para producción local, ejecuta `npm run build` y luego `npm start`.
 
 ## Espacios
 
